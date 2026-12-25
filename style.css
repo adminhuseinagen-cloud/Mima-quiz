@@ -81,3 +81,7 @@ footer{position:absolute;bottom:0;left:0;right:0;padding:17px clamp(18px,5vw,70p
 .letter-actions .replay{margin:0 auto;background:transparent;border:1px solid #ffffff30;color:#d9c9d9;padding:12px 18px}
 .letter-actions .replay:hover{background:#ffffff10}
 @media(max-width:600px){.letter-actions{width:100%}.back-results,.letter-actions .replay{width:100%;justify-content:center}}
+
+/* Pastikan tombol kembali surat selalu bisa disentuh di layar ponsel. */
+.letter-actions{position:relative;z-index:10;pointer-events:auto}
+.back-results{position:relative;z-index:11;pointer-events:auto;touch-action:manipulation}
