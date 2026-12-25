@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160e1d">
+  <title>MIMA: Misi Menguji Mima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading" class="loading">
+    <div class="loader-orbit"><span></span></div>
+    <p>Menyiapkan ruang pemeriksaan Mima...</p>
+  </div>
+
+  <main id="app" class="app hidden">
+    <canvas id="world" aria-label="Latar ruang kuis 3D"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MIMA Quiz">
+        <span class="brand-mark">M</span>
+        <span><b>MIMA</b><small>QUIZ EXPERIENCE</small></span>
+      </a>
+      <div class="top-status"><span class="status-dot"></span> SISTEM ONLINE</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span></span> PROGRAM RAHASIA HUSEIN <span></span></div>
+      <h1>MISI MENGUJI<br><em>MIMA</em></h1>
+      <p class="intro">Dua puluh pertanyaan. Banyak pilihan mencurigakan.<br>Satu peserta yang akan diperiksa dengan penuh ketidakseriusan.</p>
+
+      <div class="case-card">
+        <div class="case-icon">✦</div>
+        <div class="case-copy">
+          <small>BERKAS PEMERIKSAAN</small>
+          <strong>MM-020 / KASUS MIMA</strong>
+          <span>Status: Sangat dirahasiakan, katanya.</span>
+        </div>
+        <div class="case-stamp">TOP<br>SECRET</div>
+      </div>
+
+      <button id="startBtn" class="start-btn">
+        <span>MASUK KE RUANGAN</span><b>↗</b>
+      </button>
+      <p class="tiny-note">Peringatan: jawabanmu dapat digunakan untuk bahan bercandaan.</p>
+    </section>
+
+    <footer class="footer">
+      <span>AN EXPERIMENT BY HUSEIN</span>
+      <span>EST. WITH QUESTIONABLE INTENTIONS ♥</span>
+    </footer>
+  </main>
+
+  <div id="notice" class="notice" role="status"></div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
