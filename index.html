@@ -20,7 +20,9 @@
   <h1>MISI MENGUJI<br><em>MIMA</em></h1>
   <p class="intro">Dua puluh pertanyaan. Banyak pilihan mencurigakan.<br>Satu peserta yang akan diperiksa dengan penuh ketidakseriusan.</p>
   <div class="case-card"><div class="case-icon">✦</div><div><small>BERKAS PEMERIKSAAN</small><b>MM-020 / KASUS MIMA</b><span>Status: Sangat dirahasiakan, katanya.</span></div><strong class="stamp">TOP<br>SECRET</strong></div>
+  <div class="name-entry"><label for="participantName">NAMA PESERTA</label><input id="participantName" type="text" maxlength="40" autocomplete="name" placeholder="Tulis nama kamu dulu…"></div>
   <button id="startBtn" class="primary">MASUK KE RUANGAN <b>↗</b></button>
+  <p id="nameError" class="name-error hidden">Isi nama dulu ya, peserta misterius! 😄</p>
   <p class="footnote">Peringatan: jawabanmu dapat digunakan untuk bahan bercandaan.</p>
 </section>
 <section id="quiz" class="quiz hidden">
@@ -45,6 +47,14 @@
   <p id="resultText">Seluruh jawaban telah diamankan oleh tim pemeriksa.</p>
   <div class="stats"><div><b>20</b><span>PERTANYAAN</span></div><div><b id="score">20/20</b><span>JAWABAN MASUK</span></div></div>
   <div class="sealed"><span>✉</span><div><b>ADA SATU BERKAS TAMBAHAN</b><small>Surat rahasia dari Husein masih tersegel.</small></div><i>LOCKED</i></div>
+  <div class="share-panel">
+    <h3>HASIL PEMERIKSAAN MIMA</h3>
+    <p id="participantGreeting">Jawaban peserta berhasil direkap.</p>
+    <div id="answerSummary" class="answer-summary"></div>
+    <button id="shareResultsBtn" class="primary share-button">KIRIM HASIL KE HUSEIN <b>↗</b></button>
+    <button id="copyResultsBtn" class="copy-button" type="button">SALIN REKAP JAWABAN</button>
+    <p id="shareStatus" class="share-status">Bagikan hasilnya lewat WhatsApp atau aplikasi lain.</p>
+  </div>
   <button id="openLetterBtn" class="primary letter-open">BUKA SURAT RAHASIA <b>✉</b></button>
   <p class="footnote">Peringatan: isi berkas dapat menyebabkan senyum tanpa sadar.</p>
 </section>

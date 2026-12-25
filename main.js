@@ -23,7 +23,7 @@ const data = [
 ["PERTANYAAN PAMUNGKAS","Setelah 19 pertanyaan absurd ini, apa kesimpulan Mima tentang Husein?","Orangnya agak aneh, tapi bikin hari jadi lebih ramai.","Banyak tingkah, tapi perhatian juga.","Kadang bikin geleng-geleng, kadang bikin senyum sendiri.","Aku curiga ada surat rahasia dari dia. MANA SURATNYA?!","Pemeriksaan selesai! Mima dinyatakan lolos dengan predikat: korban humor dan perhatian Husein. Berkas rahasia segera dibuka."]
 ];
 
-let index=0, selected=null;
+let index=0, selected=null, participantName="", chosenAnswers=[];
 const reactions=["Waduh, jawaban Mima bikin petugas ikut salting. Lanjutkan, jangan bubar dulu.","Pilihan dicatat. Husein di ruang sebelah pura-pura tidak kepo.","Sistem mendeteksi kadar lucu meningkat. Mohon jauhkan HP dari air mata ketawa.","Jawaban masuk arsip. Satu petugas barusan bilang, “kok gemes sih?”","Komputer pemeriksa hang sebentar. Bukan error, cuma ikut baper."];
 
 // Latar atmosferik 2D yang jauh lebih ringan daripada WebGL.
@@ -57,44 +57,73 @@ function showQuestion(){
  $("num").textContent=String(index+1).padStart(2,"0");$("caseNo").textContent=`PERTANYAAN ${String(index+1).padStart(2,"0")}`;
  $("category").textContent=`KATEGORI: ${q[0]}`;$("question").textContent=q[1];
  $("progress").style.width=`${((index+1)/20)*100}%`;
- $("count").textContent=`${index} JAWABAN TERSIMPAN`;
+ $("count").textContent=`${chosenAnswers.length} JAWABAN TERSIMPAN`;
  $("reaction").classList.add("hidden");$("nextBtn").classList.add("hidden");$("changeAnswerBtn").classList.add("hidden");
  const box=$("answers");box.innerHTML="";
  q.slice(2,6).forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i,b));box.appendChild(b)});
 }
 function choose(i,button){
- if(selected!==null)return;selected=i;
- document.querySelectorAll(".answer").forEach(b=>b.disabled=true);button.classList.add("chosen");
- const q=data[index];$("count").textContent=`${index+1} JAWABAN TERSIMPAN`;
+ // Pilihan tetap bisa disentuh lagi; pilihan terbaru menggantikan pilihan sebelumnya.
+ selected=i;
+ document.querySelectorAll(".answer").forEach((b,j)=>{b.classList.toggle("chosen",j===i);b.setAttribute("aria-pressed",j===i?"true":"false")});
+ const q=data[index];
  $("reactionText").textContent=q[6]+" "+reactions[(index+i)%reactions.length];
- $("reaction").classList.remove("hidden");$("nextBtn").classList.remove("hidden");
- $("nextBtn").textContent=index===19?"LIHAT HASIL PEMERIKSAAN  →":"LANJUTKAN  →";
- $("changeAnswerBtn").classList.remove("hidden");
+ $("reaction").classList.remove("hidden");$("nextBtn").classList.remove("hidden");$("changeAnswerBtn").classList.remove("hidden");
+ $("nextBtn").textContent=index===19?"SELESAI & LIHAT HASIL  →":"KONFIRMASI & LANJUTKAN  →";
+ $("count").textContent=`${chosenAnswers.length} JAWABAN TERSIMPAN • PILIHAN BISA DIUBAH`;
 }
 function changeAnswer(){
- if(selected===null)return;
  selected=null;
- document.querySelectorAll(".answer").forEach(b=>{b.disabled=false;b.classList.remove("chosen")});
+ document.querySelectorAll(".answer").forEach(b=>{b.classList.remove("chosen");b.setAttribute("aria-pressed","false")});
  $("reaction").classList.add("hidden");$("nextBtn").classList.add("hidden");$("changeAnswerBtn").classList.add("hidden");
- $("count").textContent=`${index} JAWABAN TERSIMPAN`;
+ $("count").textContent=`${chosenAnswers.length} JAWABAN TERSIMPAN • SILAKAN PILIH LAGI`;
+}
+function makeShareText(){
+ let lines=[`HASIL MIMA QUIZ`, `Nama peserta: ${participantName}`, `Tanggal: ${new Date().toLocaleDateString("id-ID")}`, "", "REKAP 20 JAWABAN:"];
+ chosenAnswers.forEach((a,i)=>{const q=data[i];lines.push(`${i+1}. ${q[1]}`,`   Jawaban: ${String.fromCharCode(65+a.index)}. ${q[a.index+2]}`)});
+ lines.push("", "Dikirim dari MIMA QUIZ ✉");return lines.join("\n");
+}
+async function copyResults(){
+ const text=makeShareText();
+ try{
+  if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);}
+  else{const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";document.body.appendChild(area);area.select();const ok=document.execCommand("copy");area.remove();if(!ok)throw new Error("copy failed");}
+  $("shareStatus").textContent="Rekap berhasil disalin. Buka WhatsApp Husein, lalu tempel dan kirim.";
+ }catch(err){$("shareStatus").textContent="Belum bisa menyalin otomatis. Coba tombol bagikan.";}
+}
+async function shareResults(){
+ const text=makeShareText();
+ try{
+  if(navigator.share){await navigator.share({title:"Hasil MIMA QUIZ",text});$("shareStatus").textContent="Menu berbagi dibuka. Pilih WhatsApp lalu kirim ke Husein ya!";}
+  else{await copyResults();}
+ }catch(err){if(err && err.name!=="AbortError") $("shareStatus").textContent="Berbagi gagal. Coba gunakan tombol Salin Rekap Jawaban.";}
 }
 function finish(){
  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
- $("score").textContent="20/20";
- $("resultText").textContent="Mima berhasil menjawab seluruh pertanyaan. Tim pemeriksa menyatakan sesi absurd ini selesai. Namun, ada satu berkas yang belum dibuka…";
+ $("score").textContent=`${chosenAnswers.length}/20`;
+ $("resultText").textContent=`${participantName} berhasil menyelesaikan seluruh pertanyaan. Sekarang hasilnya bisa dikirim ke Husein sebelum membuka berkas rahasia.`;
+ $("participantGreeting").textContent=`Peserta: ${participantName} • Berikut semua jawaban yang dipilih.`;
+ const summary=$("answerSummary");summary.innerHTML="";
+ chosenAnswers.forEach((a,i)=>{const q=data[i];const row=document.createElement("div");row.className="summary-row";const title=document.createElement("b");title.textContent=`${i+1}. ${q[0]}`;const answer=document.createElement("span");answer.textContent=`${String.fromCharCode(65+a.index)}. ${q[a.index+2]}`;row.append(title,answer);summary.appendChild(row)});
  window.scrollTo(0,0);
 }
 $("startBtn").addEventListener("click",()=>{
+ const name=$("participantName").value.trim();
+ if(!name){$("nameError").classList.remove("hidden");$("participantName").focus();return;}
+ participantName=name;chosenAnswers=[];index=0;$("nameError").classList.add("hidden");
  $("landing").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();window.scrollTo(0,0);
 });
-$("nextBtn").addEventListener("click",()=>{if(selected===null)return;index++;if(index<data.length)showQuestion();else finish();});
+$("participantName").addEventListener("input",()=>$("nameError").classList.add("hidden"));
+$("nextBtn").addEventListener("click",()=>{if(selected===null)return;chosenAnswers[index]={index:selected};index++;if(index<data.length)showQuestion();else finish();});
 $("changeAnswerBtn").addEventListener("click",changeAnswer);
+$("shareResultsBtn").addEventListener("click",shareResults);
+$("copyResultsBtn").addEventListener("click",copyResults);
 
 $("openLetterBtn").addEventListener("click",()=>{
  $("result").classList.add("hidden");$("letter").classList.remove("hidden");window.scrollTo(0,0);
 });
 $("replayBtn").addEventListener("click",()=>{
- index=0;selected=null;$("letter").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0);
+ index=0;selected=null;chosenAnswers=[];$("participantName").value=participantName;$("letter").classList.add("hidden");$("result").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0);
 });
 setupBackground();
 $("app").classList.remove("hidden");$("loading").classList.add("hidden");
