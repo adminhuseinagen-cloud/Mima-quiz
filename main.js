@@ -58,7 +58,7 @@ function showQuestion(){
  $("category").textContent=`KATEGORI: ${q[0]}`;$("question").textContent=q[1];
  $("progress").style.width=`${((index+1)/20)*100}%`;
  $("count").textContent=`${index} JAWABAN TERSIMPAN`;
- $("reaction").classList.add("hidden");$("nextBtn").classList.add("hidden");
+ $("reaction").classList.add("hidden");$("nextBtn").classList.add("hidden");$("changeAnswerBtn").classList.add("hidden");
  const box=$("answers");box.innerHTML="";
  q.slice(2,6).forEach((answer,i)=>{const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i,b));box.appendChild(b)});
 }
@@ -69,6 +69,14 @@ function choose(i,button){
  $("reactionText").textContent=q[6]+" "+reactions[(index+i)%reactions.length];
  $("reaction").classList.remove("hidden");$("nextBtn").classList.remove("hidden");
  $("nextBtn").textContent=index===19?"LIHAT HASIL PEMERIKSAAN  →":"LANJUTKAN  →";
+ $("changeAnswerBtn").classList.remove("hidden");
+}
+function changeAnswer(){
+ if(selected===null)return;
+ selected=null;
+ document.querySelectorAll(".answer").forEach(b=>{b.disabled=false;b.classList.remove("chosen")});
+ $("reaction").classList.add("hidden");$("nextBtn").classList.add("hidden");$("changeAnswerBtn").classList.add("hidden");
+ $("count").textContent=`${index} JAWABAN TERSIMPAN`;
 }
 function finish(){
  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
@@ -80,6 +88,7 @@ $("startBtn").addEventListener("click",()=>{
  $("landing").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();window.scrollTo(0,0);
 });
 $("nextBtn").addEventListener("click",()=>{if(selected===null)return;index++;if(index<data.length)showQuestion();else finish();});
+$("changeAnswerBtn").addEventListener("click",changeAnswer);
 
 $("openLetterBtn").addEventListener("click",()=>{
  $("result").classList.add("hidden");$("letter").classList.remove("hidden");window.scrollTo(0,0);
