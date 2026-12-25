@@ -122,6 +122,9 @@ $("copyResultsBtn").addEventListener("click",copyResults);
 $("openLetterBtn").addEventListener("click",()=>{
  $("result").classList.add("hidden");$("letter").classList.remove("hidden");window.scrollTo(0,0);
 });
+$("backToResultsBtn").addEventListener("click",()=>{
+ $("letter").classList.add("hidden");$("result").classList.remove("hidden");window.scrollTo(0,0);
+});
 $("replayBtn").addEventListener("click",()=>{
  index=0;selected=null;chosenAnswers=[];$("participantName").value=participantName;$("letter").classList.add("hidden");$("result").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0);
 });
