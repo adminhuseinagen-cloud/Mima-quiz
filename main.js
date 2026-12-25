@@ -23,33 +23,33 @@ const data = [
 ["PILIHAN SULIT","Kalau dapat tiket liburan gratis, yang pertama dipikirkan?","Mau pergi ke mana?","Bawa barang apa saja?","Siapa yang ikut?","Makan apa di sana?","Bagian pariwisata menyetujui prioritas yang sangat penting itu."],
 ["PERTANYAAN PAMUNGKAS","Setelah 19 pertanyaan ini, apa kesimpulan Mima tentang pemeriksaan ini?","Pemeriksanya agak mencurigakan","Pertanyaannya makin lama makin aneh","Aku curiga ini bukan ujian biasa","Mana surat rahasianya?","Jawaban diterima. Tim pemeriksa menyatakan Mima berhasil melewati sesi absurd ini."]
 ];
-let index=0, selected=0;
+let index=0, selected=null;
 const reactions=["Jawaban diterima. Mohon tetap tenang, kamera pengawas sedang ikut bingung.","Hmm… jawaban ini akan dibahas dalam rapat yang sebenarnya tidak pernah dijadwalkan.","Petugas mencatat pilihanmu. Satu printer baru saja mengeluarkan kertas tanpa alasan.","Menarik. Bahkan komputer pemeriksa meminta waktu untuk memahami keputusan ini.","Baiklah, Mima. Jawabanmu resmi masuk ke arsip paling tidak penting namun paling rahasia."];
 let scene,camera,renderer,clock,objects=[];
 function setup3D(){
  try{
   scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x1b1022,.045);
   camera=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,100);camera.position.set(0,2.6,8);
-  renderer=new THREE.WebGLRenderer({canvas:$("world"),alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+  renderer=new THREE.WebGLRenderer({canvas:$("world"),alpha:true,antialias:false,powerPreference:"low-power"});renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=false;
   scene.add(new THREE.AmbientLight(0xffd8e7,1.4));
   const key=new THREE.PointLight(0xf3a8c5,35,18);key.position.set(-3,4,3);scene.add(key);
   const gold=new THREE.PointLight(0xe8c68e,25,16);gold.position.set(4,2,-2);scene.add(gold);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(12,64),new THREE.MeshStandardMaterial({color:0x352039,roughness:.35,metalness:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.3;scene.add(floor);
   const ringMat=new THREE.MeshStandardMaterial({color:0xc88aa9,metalness:.7,roughness:.25});
-  for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1+i*.55,.012,8,100),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-1.27+i*.008;scene.add(ring);}
+  for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1+i*.55,.012,5,48),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-1.27+i*.008;scene.add(ring);}
   const pillarMat=new THREE.MeshStandardMaterial({color:0x4c2b4c,metalness:.55,roughness:.3});
-  for(const x of [-4.6,4.6]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,4.5,16),pillarMat);p.position.set(x,.7,-1);scene.add(p);const glow=new THREE.PointLight(0xe6a8c7,8,5);glow.position.set(x,2.4,-.7);scene.add(glow);}
-  const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(.75,1),new THREE.MeshStandardMaterial({color:0xf1b8d1,metalness:.5,roughness:.15,emissive:0x5b244b,emissiveIntensity:.7}));crystal.position.set(0,.1,-2);scene.add(crystal);objects.push(crystal);
+  for(const x of [-4.6,4.6]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,4.5,10),pillarMat);p.position.set(x,.7,-1);scene.add(p);const glow=new THREE.PointLight(0xe6a8c7,8,5);glow.position.set(x,2.4,-.7);scene.add(glow);}
+  const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(.75,0),new THREE.MeshStandardMaterial({color:0xf1b8d1,metalness:.5,roughness:.15,emissive:0x5b244b,emissiveIntensity:.7}));crystal.position.set(0,.1,-2);scene.add(crystal);objects.push(crystal);
   const pedestal=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,.5,32),new THREE.MeshStandardMaterial({color:0x9d6a8c,metalness:.7,roughness:.25}));pedestal.position.set(0,-.65,-2);scene.add(pedestal);
-  const dustGeo=new THREE.BufferGeometry(),pos=[];for(let i=0;i<220;i++)pos.push((Math.random()-.5)*15,Math.random()*7-1,(Math.random()-.5)*12-2);
+  const dustGeo=new THREE.BufferGeometry(),pos=[];for(let i=0;i<65;i++)pos.push((Math.random()-.5)*15,Math.random()*7-1,(Math.random()-.5)*12-2);
   dustGeo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xf5cce0,size:.025,transparent:true,opacity:.65}));scene.add(dust);objects.push(dust);
-  clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();crystal.rotation.y=t*.22;crystal.rotation.x=Math.sin(t*.35)*.12;camera.position.x+=(pointerX*.35-camera.position.x)*.025;camera.position.y+=(2.6+pointerY*.18-camera.position.y)*.025;camera.lookAt(0,.1,-.5);renderer.render(scene,camera)}animate();
+  clock=new THREE.Clock();let lastFrame=0;function animate(now=0){requestAnimationFrame(animate);if(now-lastFrame<33)return;lastFrame=now;const t=clock.getElapsedTime();crystal.rotation.y=t*.16;crystal.rotation.x=Math.sin(t*.25)*.08;camera.position.x+=(pointerX*.22-camera.position.x)*.025;camera.position.y+=(2.6+pointerY*.12-camera.position.y)*.025;camera.lookAt(0,.1,-.5);renderer.render(scene,camera)}animate();
   addEventListener("pointermove",e=>{pointerX=(e.clientX/innerWidth-.5)*2;pointerY=(e.clientY/innerHeight-.5)*2});
   addEventListener("resize",()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
  }catch(e){console.warn("3D background unavailable:",e)}
 }
 function showQuestion(){
- const q=data[index];selected=0;
+ const q=data[index];selected=null;
  $("num").textContent=String(index+1).padStart(2,"0");$("caseNo").textContent=`PERTANYAAN ${String(index+1).padStart(2,"0")}`;
  $("category").textContent=`KATEGORI: ${q[0]}`;$("question").textContent=q[1];
  $("progress").style.width=`${((index+1)/20)*100}%`;
@@ -59,14 +59,14 @@ function showQuestion(){
  q.slice(2,6).forEach((answer,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.addEventListener("click",()=>choose(i,b));box.appendChild(b)});
 }
 function choose(i,button){
- if(selected)return;selected=i;
+ if(selected!==null)return;selected=i;
  document.querySelectorAll(".answer").forEach(b=>b.disabled=true);button.classList.add("chosen");
  $("count").textContent=`${index+1} JAWABAN TERSIMPAN`;
  const q=data[index];$("reactionText").textContent=q[6]+" "+reactions[(index+i)%reactions.length];
  $("reaction").classList.remove("hidden");$("nextBtn").classList.remove("hidden");
  $("nextBtn").textContent=index===19?"LIHAT HASIL PEMERIKSAAN  →":"LANJUTKAN  →";
 }
-$("nextBtn").addEventListener("click",()=>{if(!selected)return;index++;if(index<data.length)showQuestion();else finish()});
+$("nextBtn").addEventListener("click",()=>{if(selected===null)return;index++;if(index<data.length)showQuestion();else finish()});
 function finish(){$("quiz").classList.add("hidden");$("result").classList.remove("hidden");$("score").textContent="20/20";$("resultText").textContent="Mima berhasil menjawab seluruh pertanyaan. Tim pemeriksa menyatakan sesi absurd ini selesai. Namun, ada satu berkas yang belum dibuka…";}
 $("startBtn").addEventListener("click",()=>{landing.classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion()});
 setup3D();$("app").classList.remove("hidden");$("loading").classList.add("hidden");
