@@ -26,3 +26,25 @@ h1{font:700 clamp(56px,8vw,104px)/.88 "Playfair Display",serif;letter-spacing:-.
 footer{position:absolute;bottom:0;left:0;right:0;padding:17px clamp(18px,5vw,70px);border-top:1px solid #ffffff14;color:#89778e}
 .loading{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle,#3a233b,#100b16);color:#d9c5d4;font-size:11px;letter-spacing:.1em}.spinner{width:40px;height:40px;border:1px solid #f3a8c544;border-top-color:var(--pink);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){.topbar{padding:15px 18px}.hero{margin:auto;padding-top:140px}.intro br{display:none}.quiz,.result{padding-top:110px}.answers{grid-template-columns:1fr}.answer{min-height:50px}.question-card h3{margin-top:19px}.quiz-foot,footer{font-size:7px}.stats div{min-width:110px}footer{padding:13px 15px}}
+
+/* Tahap 3: pembukaan surat rahasia */
+.letter{position:relative;z-index:1;width:min(700px,92vw);margin:auto;padding:105px 0 90px;min-height:100svh;text-align:center}
+.letter-top{display:flex;justify-content:space-between;gap:12px;color:var(--gold);font-size:8px;letter-spacing:.16em;border-bottom:1px solid #ffffff24;padding-bottom:13px}
+.envelope-scene{height:145px;display:grid;place-items:center;perspective:700px}
+.envelope{position:relative;width:150px;height:92px;background:linear-gradient(145deg,#f0c9d8,#b87899);border-radius:4px;box-shadow:0 14px 35px #0005;animation:floatEnvelope 3s ease-in-out infinite}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:2}
+.envelope:before{left:0;border-width:46px 75px 0;border-color:#e5b4c8 transparent transparent}
+.envelope:after{right:0;border-width:46px 0 0 75px;border-color:transparent transparent transparent #d79bb5}
+.envelope-flap{position:absolute;left:0;top:0;width:0;height:0;border-left:75px solid transparent;border-right:75px solid transparent;border-top:52px solid #f7dce6;transform-origin:top;filter:drop-shadow(0 2px 2px #75445a55)}
+.wax{position:absolute;z-index:3;left:calc(50% - 15px);top:39px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#8d3658;color:#ffe9ef;font:700 16px "Playfair Display";box-shadow:0 2px 8px #57213b88}
+.letter-paper{position:relative;max-width:590px;margin:0 auto;padding:clamp(24px,5vw,45px);text-align:left;color:#4c3443;background:linear-gradient(145deg,#fff8f0,#f4e5dc);border:1px solid #e8c68e;box-shadow:0 25px 75px #0006;border-radius:3px;animation:paperIn .7s ease both}
+.letter-kicker{text-align:center;color:#9c617c;font-size:9px;letter-spacing:.2em;margin-bottom:20px}
+.letter-paper h2{font:700 clamp(34px,6vw,52px)/1.05 "Playfair Display",serif;text-align:center;color:#54374a;margin:0 0 25px}
+.letter-paper h2 em{color:#b65f86;font-style:normal}
+.letter-paper p{font:14px/1.9 "DM Sans",sans-serif;margin:0 0 15px}
+.letter-sign{padding-top:8px}.letter-sign strong{font:700 27px "Playfair Display";color:#8c4568}.letter-sign span{color:#b65f86}
+.letter-footer{text-align:center;border-top:1px solid #d8bdc4;padding-top:15px;margin-top:22px;color:#9b7b8b;font-size:8px;letter-spacing:.16em}
+.letter-open{margin:22px auto 0}.replay{margin:22px auto 0}
+@keyframes floatEnvelope{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes paperIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.letter{padding-top:95px}.letter-top{font-size:7px}.letter-paper p{font-size:13px}.envelope-scene{height:125px}}

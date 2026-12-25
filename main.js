@@ -80,5 +80,12 @@ $("startBtn").addEventListener("click",()=>{
  $("landing").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();window.scrollTo(0,0);
 });
 $("nextBtn").addEventListener("click",()=>{if(selected===null)return;index++;if(index<data.length)showQuestion();else finish();});
+
+$("openLetterBtn").addEventListener("click",()=>{
+ $("result").classList.add("hidden");$("letter").classList.remove("hidden");window.scrollTo(0,0);
+});
+$("replayBtn").addEventListener("click",()=>{
+ index=0;selected=null;$("letter").classList.add("hidden");$("landing").classList.remove("hidden");window.scrollTo(0,0);
+});
 setupBackground();
 $("app").classList.remove("hidden");$("loading").classList.add("hidden");
